@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: health-monitor
+  labels:
+    app: health-monitor
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: health-monitor
+  template:
+    metadata:
+      labels:
+        app: health-monitor
+    spec:
+      containers:
+      - name: health-monitor
+        image: andrick18/system-health-monitor:latest
+        env:
+        - name: EMAIL_SENDER
+          value: "andrickdiatilo18@gmail.com"
+        - name: EMAIL_RECEIVER
+          value: "andrickdiatilo18@gmail.com"
+        - name: EMAIL_PASSWORD
+          value: "tmfvenaswndzvxte"
